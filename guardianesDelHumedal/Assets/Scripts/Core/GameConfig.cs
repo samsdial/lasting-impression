@@ -57,6 +57,10 @@ namespace GuardiansOfTheWetland.Core
         public static readonly Color SeedPlaceholder = HexToColor("8B5A2B");
         public static readonly Color FinishPlaceholder = HexToColor("2E8B57");
 
+        // Wooden brown for the moving platform, so it reads as a walkway
+        // and differs from the gray polluted ground around it.
+        public static readonly Color PlatformPlaceholder = HexToColor("A0743C");
+
         // ---------- HUD (checked with WebAIM Contrast Checker) ----------
 
         // Every HUD text sits on this dark, opaque panel.

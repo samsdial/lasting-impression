@@ -26,7 +26,8 @@ namespace GuardiansOfTheWetland.UI
             { SoundNames.Damage, "[Espinas del retamo: pierdes una gota]" },
             { SoundNames.Water, "[Agua contaminada: pierdes una gota]" },
             { SoundNames.Restore, "[El humedal se restaura]" },
-            { SoundNames.Species, "[Canto de la tingua bogotana]" }
+            { SoundNames.Species, "[Canto de la tingua bogotana]" },
+            { SoundNames.Platform, "[Plataforma en movimiento]" }
         };
 
         private GameObject captionPanel;
