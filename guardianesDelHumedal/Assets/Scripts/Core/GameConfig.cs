@@ -28,6 +28,14 @@ namespace GuardiansOfTheWetland.Core
         // Duration of the gray-to-green restoration transition.
         public const float RestorationSeconds = 2.5f;
 
+        // ---------- End of the game (Stage 5) ----------
+
+        // Seconds between the victory and the end screen, so the restored wetland can be seen.
+        public const float VictoryScreenDelaySeconds = 3f;
+
+        // Seconds between the defeat and the end screen, so the defeat sound is heard first.
+        public const float DefeatScreenDelaySeconds = 1f;
+
         // ---------- Palette: polluted (gray) state of the wetland ----------
 
         public static readonly Color SkyPolluted = HexToColor("8E979E");
@@ -76,6 +84,17 @@ namespace GuardiansOfTheWetland.Core
         // Remaining and lost water drops in the health bar.
         public static readonly Color HudDropFull = HexToColor("4FC3F7");
         public static readonly Color HudDropEmpty = HexToColor("4A5560");
+
+        // ---------- End screen (checked with WebAIM Contrast Checker) ----------
+
+        // Semi-transparent dark layer that covers the level behind the end screen.
+        public static readonly Color EndScreenOverlay = new Color(0f, 0f, 0f, 0.6f);
+
+        // Victory title: light green on #1B1F23 is about 10:1 (passes AA and AAA).
+        public static readonly Color EndScreenVictory = HexToColor("8BE28B");
+
+        // Defeat title: light coral on #1B1F23 is about 7:1 (passes AA and AAA).
+        public static readonly Color EndScreenDefeat = HexToColor("FF8A80");
 
         /// <summary>
         /// Converts a hexadecimal string such as "FFD700" into a Unity Color.

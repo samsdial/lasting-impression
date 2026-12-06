@@ -4,6 +4,7 @@ using GuardiansOfTheWetland.Level;
 using GuardiansOfTheWetland.Player;
 using GuardiansOfTheWetland.UI;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace GuardiansOfTheWetland.Core
 {
@@ -12,6 +13,7 @@ namespace GuardiansOfTheWetland.Core
     /// When Play is pressed, this class builds the entire game from code:
     /// systems (session, audio, subtitles), background, level, player, camera and HUD.
     /// No manual setup in the Editor is needed.
+    /// Stage 5: the game can be restarted; reloading the scene builds everything again.
     /// </summary>
     public static class GameBootstrap
     {
@@ -20,10 +22,63 @@ namespace GuardiansOfTheWetland.Core
 
         /// <summary>
         /// Called automatically by Unity once the first scene has finished loading.
+        /// It also registers the rebuild for every later scene reload (restart).
         /// </summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        private static void Initialize()
+        {
+            // Remove first so the handler is never registered twice
+            // (for example when "Enter Play Mode Options" skips the domain reload).
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+            SceneManager.sceneLoaded += OnSceneLoaded;
+
+            BuildGame();
+        }
+
+        /// <summary>
+        /// Restarts the level: reloads the current scene, which destroys every object
+        /// created from code; <see cref="OnSceneLoaded"/> then builds the game again.
+        /// </summary>
+        public static void RestartGame()
+        {
+            // The end screen freezes time, so it must run normally again.
+            Time.timeScale = 1f;
+
+            Scene current = SceneManager.GetActiveScene();
+
+            // Use the build index when the scene is in the Build Settings; otherwise its name.
+            if (current.buildIndex >= 0)
+            {
+                SceneManager.LoadScene(current.buildIndex);
+            }
+            else
+            {
+                SceneManager.LoadScene(current.name);
+            }
+        }
+
+        /// <summary>
+        /// Builds the game again after a scene reload.
+        /// </summary>
+        private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            // If a session already exists, this scene was built by Initialize; do not build twice.
+            if (GameSession.Instance != null)
+            {
+                return;
+            }
+
+            BuildGame();
+        }
+
+        /// <summary>
+        /// Creates every system and object of the game.
+        /// </summary>
         private static void BuildGame()
         {
+            // A previous game may have ended with time frozen by the end screen.
+            Time.timeScale = 1f;
+
             Camera mainCamera = SetupCamera();
 
             // Systems are created first because the level and the HUD use them.
