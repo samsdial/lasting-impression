@@ -40,6 +40,9 @@ namespace GuardiansOfTheWetland.UI
         private Text bannerText;
         private float bannerHideTime;
 
+        // Shown while the player rides the moving platform (machine mechanic).
+        private GameObject platformPanel;
+
         private int lastTrash = -1;
         private int lastSeeds = -1;
         private float trashPulseEnd;
@@ -68,6 +71,9 @@ namespace GuardiansOfTheWetland.UI
                 playerHealth.HealthChanged -= RefreshHealth;
             }
 
+            // The event is static, so it must be released or it would survive this HUD.
+            MovingPlatform.RiderChanged -= RefreshPlatformState;
+
             if (Instance == this)
             {
                 Instance = null;
@@ -87,6 +93,7 @@ namespace GuardiansOfTheWetland.UI
             BuildControlsPanel(root);
             BuildSubtitlePanel(root, subtitles);
             BuildBanner(root);
+            BuildPlatformPanel(root);
 
             // Events keep the HUD updated without checking every frame.
             if (GameSession.Instance != null)
@@ -100,6 +107,9 @@ namespace GuardiansOfTheWetland.UI
             }
 
             playerHealth.HealthChanged += RefreshHealth;
+
+            // The machine mechanic reports when the player gets on or off a platform.
+            MovingPlatform.RiderChanged += RefreshPlatformState;
 
             RefreshHealth();
             RefreshCounters();
@@ -199,6 +209,24 @@ namespace GuardiansOfTheWetland.UI
         }
 
         /// <summary>
+        /// Indicator shown while the player travels on the moving platform.
+        /// It repeats on screen what the sound and the caption already say, so the
+        /// state of the machine mechanic is never carried by audio alone.
+        /// </summary>
+        private void BuildPlatformPanel(Transform root)
+        {
+            RectTransform panel = UiFactory.CreatePanel(root, "PlatformPanel", GameConfig.HudPanel,
+                new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-24f, 24f), new Vector2(440f, 90f));
+
+            // Gold on the dark panel is about 12:1, well above the 4.5:1 required by WCAG 2.2 AA.
+            UiFactory.CreateText(panel, "PlatformText", "Sobre la plataforma móvil",
+                SmallFontSize, GameConfig.HudAccent, TextAnchor.MiddleCenter);
+
+            platformPanel = panel.gameObject;
+            platformPanel.SetActive(false);
+        }
+
+        /// <summary>
         /// Creates a text positioned on one row of the stats panel.
         /// </summary>
         private static Text CreateRowText(RectTransform panel, string textName, int row, float leftMargin)
@@ -256,6 +284,18 @@ namespace GuardiansOfTheWetland.UI
 
             // Gold highlights a completed goal.
             trashText.color = session.AllTrashCollected ? GameConfig.HudAccent : GameConfig.HudText;
+        }
+
+        /// <summary>
+        /// Shows or hides the platform indicator when the player gets on or off.
+        /// </summary>
+        /// <param name="isRiding">True when the player is standing on a platform.</param>
+        private void RefreshPlatformState(bool isRiding)
+        {
+            if (platformPanel != null)
+            {
+                platformPanel.SetActive(isRiding);
+            }
         }
 
         private void RefreshVolume()
