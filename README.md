@@ -4,6 +4,8 @@
 
 The player is a guardian who crosses a polluted wetland, collects trash and native seeds, avoids polluted water and thorny gorse, and restores the wetland at the finish, where the level turns from gray to green and a native species (the Bogotá rail) returns.
 
+**E-portfolio:** https://samsdial.github.io/lasting-impression/ (published with GitHub Pages from `docs/`).
+
 ## How to play
 
 | Action | Keyboard | Gamepad |

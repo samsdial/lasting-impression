@@ -65,7 +65,7 @@ const LINKS = [
   { title: "Final tag v2.0", detail: "Release with the final version of the game", url: null, icon: "finish" },
   { title: "Playable game (itch.io)", detail: "WebGL build published on itch.io", url: null, icon: "player_jump" },
   { title: "Executable (.zip)", detail: "Build uploaded to the evaluation environment", url: null, icon: "trash" },
-  { title: "E-portfolio", detail: "This site, published with GitHub Pages", url: null, icon: "seed" }
+  { title: "E-portfolio", detail: "This site, published with GitHub Pages", url: "https://samsdial.github.io/lasting-impression/", icon: "seed" }
 ];
 
 /* Evidence of Stage 5 and where to find it. */
