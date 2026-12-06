@@ -159,6 +159,34 @@ namespace GuardiansOfTheWetland.Player
             Keyboard keyboard = Keyboard.current;
             return keyboard != null && keyboard[key].wasPressedThisFrame;
         }
+
+// Agregado por Esteban
+
+// ---------- End screen (Stage 5) ----------
+
+/// <summary>
+/// Detects the restart input from keyboard or gamepad.
+/// </summary>
+public static bool RestartPressed()
+{
+#if ENABLE_INPUT_SYSTEM
+    Gamepad gamepad = Gamepad.current;
+    bool gamepadRestart = gamepad != null &&
+        (gamepad.startButton.wasPressedThisFrame ||
+         gamepad.buttonSouth.wasPressedThisFrame);
+
+    return WasKeyPressed(Key.R) ||
+           WasKeyPressed(Key.Enter) ||
+           WasKeyPressed(Key.NumpadEnter) ||
+           gamepadRestart;
+#else
+    return Input.GetKeyDown(KeyCode.R) ||
+           Input.GetKeyDown(KeyCode.Return) ||
+           Input.GetKeyDown(KeyCode.KeypadEnter) ||
+           Input.GetKeyDown(KeyCode.JoystickButton0) ||
+           Input.GetKeyDown(KeyCode.JoystickButton7);
+#endif
+}
 #endif
     }
 }
