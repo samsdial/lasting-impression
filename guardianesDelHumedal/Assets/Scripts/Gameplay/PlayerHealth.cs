@@ -71,10 +71,12 @@ namespace GuardiansOfTheWetland.Gameplay
         /// <param name="hazard">The hazard that caused the damage.</param>
         public void TakeDamage(Hazard hazard)
         {
-            if (IsInvulnerable)
+            if (IsInvulnerable || !IsGameRunning())
             {
                 return;
             }
+
+/// Reemplazado por Esteban para que al final de acabarse las gotas salga GAME OVER en vez de que se reinicie el juego
 
             CurrentHealth = Mathf.Max(0, CurrentHealth - 1);
             invulnerableUntil = Time.time + GameConfig.InvulnerabilitySeconds;
@@ -103,36 +105,32 @@ namespace GuardiansOfTheWetland.Gameplay
 
                 controller.ApplyKnockback(new Vector2(direction * KnockbackHorizontal, KnockbackVertical));
             }
+/// Reemplazado por Esteban para que al final de acabarse las gotas salga GAME OVER en vez de que se reinicie el juego
+            HealthChanged?.Invoke();
 
             if (CurrentHealth == 0)
             {
-                RestartWithFullHealth();
+                Defeat();
             }
-
-            HealthChanged?.Invoke();
-        }
 
         /// <summary>
         /// Retry without reloading the scene: back to the start with all drops.
         /// Collected items are kept so the player does not lose progress.
         /// </summary>
-        private void RestartWithFullHealth()
+/// Reemplazado por Esteban para que al final de acabarse las gotas salga GAME OVER en vez de que se reinicie el juego
+        private void Defeat()
         {
-            controller.Respawn();
-            CurrentHealth = MaxHealth;
-
-            if (SubtitleManager.Instance != null)
+            controller.enabled = false;
+        
+            if (GameSession.Instance != null)
             {
-                SubtitleManager.Instance.Show("[Sin gotas: vuelves al inicio con las gotas recargadas]");
+                GameSession.Instance.LoseGame();
             }
         }
-
-        private static void PlaySound(string soundName)
+        
+        private static bool IsGameRunning()
         {
-            if (AudioManager.Instance != null)
-            {
-                AudioManager.Instance.PlaySfx(soundName);
+            return GameSession.Instance == null || GameSession.Instance.IsPlaying;
+        }
             }
         }
-    }
-}
