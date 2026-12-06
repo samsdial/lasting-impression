@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Guardians of the Wetland: e-portfolio of a 2D Unity platformer about restoring the wetlands of the Sabana de Bogotá. Team Lasting Impression, UNAD 213027A.">
+  <meta name="theme-color" content="#0b1a16">
+  <title>Guardians of the Wetland | E-portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Pixelify+Sans:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site/css/style.css">
+  <script src="site/js/main.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#content">Skip to main content</a>
+
+  <!-- Main navigation -->
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <a class="brand" href="#content" aria-label="Guardians of the Wetland, home">
+        <img class="brand-logo" src="site/img/player_idle.png" alt="" width="40" height="40">
+        <span>GUARDIANS <span class="brand-accent">OF THE WETLAND</span></span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <div class="nav-links" id="nav-links">
+        <a href="#content">Home</a>
+        <a href="#video">Video</a>
+        <a href="#about">The game</a>
+        <a href="#team">Team</a>
+        <a href="#links">Links</a>
+        <a href="#evidence">Evidence</a>
+        <a class="button button-small button-gold" href="#play">Play <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="content">
+
+    <!-- HERO: the wetland turns from polluted to restored -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img class="hero-bg hero-bg-polluted" src="site/img/background_polluted.png" alt="">
+        <img class="hero-bg hero-bg-restored" src="site/img/background_restored.png" alt="">
+      </div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="hero-content container">
+        <p class="eyebrow reveal">A 2D platformer about the wetlands of Bogotá</p>
+        <h1 class="hero-title reveal" id="hero-title">
+          Every piece of trash counts.<br>
+          <span>Restore the wetland.</span>
+        </h1>
+        <p class="hero-description reveal">
+          Collect trash and native seeds, dodge polluted water and thorny gorse,
+          and bring the wetland of the Sabana de Bogotá back to life.
+        </p>
+        <div class="hero-actions reveal">
+          <a class="button button-gold button-glow" href="#play">Play the game <span aria-hidden="true">→</span></a>
+          <a class="button button-glass" href="#about">About the project</a>
+        </div>
+        <div class="hero-note reveal">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Stage 5 · Final delivery · UNAD 213027A Programming for Video Games</span>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#video" aria-label="Scroll to the video">
+        <span>EXPLORE</span>
+        <span class="scroll-line" aria-hidden="true"></span>
+      </a>
+      <div class="hero-coordinate" aria-hidden="true">SABANA DE BOGOTÁ · WETLAND · LIFE</div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true"><img src="site/img/seed.png" alt="" width="28" height="28"></div>
+
+    <!-- VIDEO: final video of the team -->
+    <section class="adventure section-pad" id="video">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Final video</p>
+          <h2>The full playthrough, <span>in under 10 minutes</span></h2>
+          <p>
+            The team shows the complete level, the victory and defeat conditions,
+            the final commits on GitHub and a team reflection.
+          </p>
+        </div>
+
+        <div class="cinema-card reveal">
+          <div class="cinema-frame" id="cinema-frame">
+            <img class="cinema-image" id="cinema-img" src="site/img/background_restored.png" alt="Restored wetland with clear water, reeds and water lilies" width="1280" height="360">
+            <div class="cinema-overlay" id="cinema-overlay">
+              <span class="cinema-tag">PLAY · LEARN · RESTORE</span>
+              <button class="play-button" id="video-play" type="button" aria-label="Play the final video">
+                <span class="play-icon" aria-hidden="true">▶</span>
+              </button>
+              <p class="cinema-caption" id="video-caption">The future of the wetland is in your hands.</p>
+            </div>
+          </div>
+          <div class="cinema-footer">
+            <span>GUARDIANS OF THE WETLAND</span>
+            <span id="video-status">FINAL VIDEO</span>
+          </div>
+        </div>
+
+        <div class="adventure-stats reveal">
+          <div class="stat"><img src="site/img/trash.png" alt="" width="40" height="40"><div><strong>Collect</strong><span>8 pieces of trash</span></div></div>
+          <div class="stat"><img src="site/img/gorse.png" alt="" width="40" height="40"><div><strong>Avoid</strong><span>Polluted water and gorse</span></div></div>
+          <div class="stat"><img src="site/img/finish.png" alt="" width="40" height="40"><div><strong>Restore</strong><span>Reach the finish sign</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAY: call to action with the embedded WebGL build -->
+    <section class="final-cta" id="play">
+      <div class="cta-glow" aria-hidden="true"></div>
+
+      <div class="container final-cta-content reveal" id="game-invitation">
+        <img class="cta-sprite" src="site/img/player_jump.png" alt="" width="72" height="72">
+        <p class="eyebrow">The wetland needs you</p>
+        <h2>Will you accept the challenge<br><span>and become a guardian?</span></h2>
+        <p>Play the WebGL build in your browser with keyboard or gamepad.</p>
+        <button class="button button-gold button-glow" type="button" id="game-link" aria-controls="game-experience">
+          Play now <span aria-hidden="true">↗</span>
+        </button>
+        <p class="cta-note" id="game-note">Also available on itch.io and as a downloadable build.</p>
+      </div>
+
+      <div class="container game-experience" id="game-experience" hidden>
+        <div class="game-heading">
+          <p class="eyebrow">Your mission starts now</p>
+          <h2>Welcome to <span>Guardians of the Wetland</span></h2>
+        </div>
+
+        <div class="game-player">
+          <div class="game-player-bar">
+            <div class="game-player-status"><span class="status-dot"></span> WEBGL BUILD</div>
+            <button type="button" class="game-fullscreen" id="game-fullscreen">⛶ Fullscreen</button>
+          </div>
+          <div class="game-frame">
+            <iframe id="game-iframe" src="about:blank" title="Guardians of the Wetland, playable WebGL build" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
+            <div class="game-pending" id="game-pending" hidden>
+              <img src="site/img/player_idle.png" alt="" width="96" height="96">
+              <strong>The WebGL build is not published yet.</strong>
+              <span>It will appear here after the Stage 5 integration. Meanwhile, check the links section.</span>
+            </div>
+          </div>
+          <div class="game-player-footer">
+            <span>Move: A / D or arrows · Jump: Space, W or ↑ · Gamepad supported</span>
+            <span>Restart: R / Enter / Start / A</span>
+          </div>
+        </div>
+
+        <button type="button" class="game-back" id="game-back">← Back to the invitation</button>
+      </div>
+    </section>
+
+    <!-- ABOUT: what the game is -->
+    <section class="about section-pad" id="about">
+      <div class="about-orb about-orb-one" aria-hidden="true"></div>
+      <div class="about-orb about-orb-two" aria-hidden="true"></div>
+
+      <div class="container about-layout">
+        <div class="about-copy reveal">
+          <p class="eyebrow">What the game is about</p>
+          <h2>Learning to protect a wetland<br>can be <span>an adventure.</span></h2>
+          <p>
+            <strong>Guardians of the Wetland</strong> is a 2D platformer made in Unity.
+            The player is a guardian who crosses a polluted wetland of the Sabana de Bogotá,
+            collects trash and native seeds, avoids polluted water and thorny gorse,
+            and restores the wetland at the finish.
+          </p>
+          <p>
+            When the wetland is restored, the level turns from gray to green, the music changes
+            and a native species, the Bogotá rail, returns. The game shows, through play,
+            that removing trash and invasive species helps a wetland recover.
+          </p>
+          <a class="text-link" href="#team">Meet the team <span aria-hidden="true">→</span></a>
+        </div>
+
+        <!-- Before / after comparison of the wetland -->
+        <div class="about-visual reveal">
+          <figure class="compare" id="compare" style="--pos: 50%">
+            <img class="compare-img" src="site/img/background_restored.png" alt="Restored wetland: blue water, green reeds and water lilies" width="1280" height="360">
+            <img class="compare-img compare-top" src="site/img/background_polluted.png" alt="Polluted wetland: gray water, dead trees and trash" width="1280" height="360">
+            <span class="compare-handle" aria-hidden="true"></span>
+            <span class="compare-label compare-label-left">Polluted</span>
+            <span class="compare-label compare-label-right">Restored</span>
+            <label class="sr-only" for="compare-range">Compare polluted and restored wetland</label>
+            <input class="compare-range" id="compare-range" type="range" min="0" max="100" value="50">
+          </figure>
+          <p class="compare-help">Drag the slider (or use the arrow keys) to restore the wetland.</p>
+        </div>
+      </div>
+
+      <div class="container values-grid">
+        <article class="value-card reveal">
+          <img class="value-icon" src="site/img/trash.png" alt="" width="48" height="48">
+          <h3>Collect</h3>
+          <p>8 pieces of trash (required) and native seeds. Each collectible has its own shape, not only its own color.</p>
+        </article>
+        <article class="value-card reveal">
+          <img class="value-icon" src="site/img/water_polluted.png" alt="" width="48" height="48">
+          <h3>Survive</h3>
+          <p>You have 3 water drops. Polluted water and gorse cost one drop each. Losing the third drop ends the game.</p>
+        </article>
+        <article class="value-card reveal">
+          <img class="value-icon" src="site/img/ground_top_restored.png" alt="" width="48" height="48">
+          <h3>Restore</h3>
+          <p>Ride the moving platform over the last gap and reach the finish sign with all the trash to win.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FEATURES: end-game logic and accessibility -->
+    <section class="features section-pad" id="features">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Final result</p>
+          <h2>A complete game loop, <span>accessible for everyone</span></h2>
+          <p>Stage 5 closes the prototype with victory, defeat, an accessible end screen and restart.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card reveal">
+            <h3>Victory</h3>
+            <p>With all trash collected, the guardian reaches the finish sign, the wetland is restored and after 3 seconds the end screen shows “Level 1 of 1 completed” with trash, seeds and play time, a victory sound and its caption.</p>
+          </article>
+          <article class="feature-card reveal">
+            <h3>Defeat</h3>
+            <p>When the third water drop is lost, the player stops and the end screen shows the defeat message with a defeat sound and its caption.</p>
+          </article>
+          <article class="feature-card reveal">
+            <h3>Restart</h3>
+            <p>Press R, Enter, Start or A to play again. The scene reloads and the whole level is rebuilt from code by the bootstrap.</p>
+          </article>
+          <article class="feature-card reveal">
+            <h3>Accessibility (WCAG 2.2 / UDL)</h3>
+            <ul>
+              <li>Every important event has visual and audio feedback, and sounds have captions.</li>
+              <li>HUD text sits on a dark panel with contrast above 4.5:1.</li>
+              <li>Collectibles and hazards differ by shape, not only by color.</li>
+              <li>Keyboard (WASD and arrows) and gamepad; independent music and effects volume.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="controls-card reveal">
+          <h3>How to play</h3>
+          <div class="scroll">
+            <table>
+              <thead><tr><th scope="col">Action</th><th scope="col">Keyboard</th><th scope="col">Gamepad</th></tr></thead>
+              <tbody>
+                <tr><td>Move</td><td>A / D or arrow keys</td><td>Left stick</td></tr>
+                <tr><td>Jump</td><td>Space, W or up arrow</td><td>A button</td></tr>
+                <tr><td>Restart after the end</td><td>R or Enter</td><td>Start or A</td></tr>
+                <tr><td>Music volume</td><td>1 / 2</td><td>—</td></tr>
+                <tr><td>Effects volume</td><td>3 / 4</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM: creators and individual reflections -->
+    <section class="creators section-pad" id="team">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">The team behind the game</p>
+          <h2>Team <span>Lasting Impression</span></h2>
+          <p>Five members, one Unity project built 100% from code, and one pull request per member in every stage.</p>
+        </div>
+        <!-- Cards are rendered from the TEAM array in site/js/main.js -->
+        <div class="creator-grid" id="creator-grid"></div>
+      </div>
+    </section>
+
+    <!-- LINKS: delivery links required by the guide -->
+    <section class="links section-pad" id="links">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Delivery links</p>
+          <h2>Video, repository, <span>build and publication</span></h2>
+          <p>Every link required for the final delivery in one place. Items marked “Pending” are added when they are published.</p>
+        </div>
+        <!-- Cards are rendered from the LINKS array in site/js/main.js -->
+        <div class="link-grid" id="link-grid"></div>
+      </div>
+    </section>
+
+    <!-- EVIDENCE: organization of the evidence -->
+    <section class="evidence section-pad" id="evidence">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Organization of evidence</p>
+          <h2>Where to find <span>each evidence</span></h2>
+        </div>
+        <div class="evidence-card reveal">
+          <div class="scroll">
+            <table class="stack">
+              <thead><tr><th scope="col">Evidence</th><th scope="col">Where to find it</th><th scope="col">Status</th></tr></thead>
+              <!-- Rows are rendered from the EVIDENCE array in site/js/main.js -->
+              <tbody id="evidence-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="process reveal">
+          <h3>How Stage 5 was built: six pull requests in dependency order</h3>
+          <ol class="timeline" id="timeline"></ol>
+        </div>
+
+        <div class="tech-grid">
+          <article class="feature-card reveal">
+            <h3>Tools used</h3>
+            <p>Unity 2022.3 LTS / Unity 6 (C#, WebGL build), Visual Studio 2022, Git and GitHub (branches, pull requests and reviews), itch.io, WAVE, axe DevTools, NVDA, and generative AI (Claude) for code drafts and documentation, declared in <a href="https://github.com/samsdial/lasting-impression/blob/main/docs/AI-USAGE.md">AI-USAGE.md</a>.</p>
+          </article>
+          <article class="feature-card reveal">
+            <h3>Obstacles overcome</h3>
+            <ul>
+              <li><strong>No real defeat:</strong> a Lost state and a single-fire GameEnded event let the end screen, sound and input react once.</li>
+              <li><strong>Restart without manual setup:</strong> reloading the scene re-runs the bootstrap, so everything resets cleanly.</li>
+              <li><strong>Parallel work on shared files:</strong> ordered pull requests avoided merge conflicts.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Institutional footer -->
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="brand footer-brand" href="#content" aria-label="Guardians of the Wetland, home">
+        <img class="brand-logo" src="site/img/player_idle.png" alt="" width="40" height="40">
+        <span>GUARDIANS <span class="brand-accent">OF THE WETLAND</span></span>
+      </a>
+      <p class="footer-description">A 2D platformer for environmental education about the wetlands of the Sabana de Bogotá.</p>
+      <a class="footer-top-link" href="#content">Back to top ↑</a>
+    </div>
+    <div class="container footer-bottom">
+      <div class="unad-lockup">
+        <img class="unad-logo" src="site/img/logo-unad.png" alt="UNAD logo" width="56" height="56">
+        <div>
+          <strong>Universidad Nacional Abierta y a Distancia</strong>
+          <span>Programming for Video Games · Course 213027A · ECBTI</span>
+        </div>
+      </div>
+      <p>© <span id="current-year">2026</span> Team Lasting Impression. Academic project.</p>
+      <a href="https://github.com/samsdial/lasting-impression">GitHub repository</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
