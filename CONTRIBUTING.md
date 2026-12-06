@@ -1,103 +1,63 @@
-# Contributing to `lasting-impression`
+# Contributing to Guardians of the Wetland
 
-This document explains how each team member contributes to the repository. The workflow is designed to satisfy Stage 1's rubric criteria: individual commits, ordered version flow, and English usage in labels and descriptions.
+How every team member contributes to the repository. Art and audio file names and formats are in [`docs/ASSET-GUIDE.md`](docs/ASSET-GUIDE.md).
 
-## Prerequisites
+## Setup
 
-1. A GitHub account.
-2. Ask the repo owner (@samsdial) to add you as a collaborator.
-3. Git installed locally (`git --version` to verify) — or GitHub Desktop if you prefer a UI.
-
-## One-time setup
+1. Ask the repository owner (samsdial) to add you as a collaborator.
+2. Clone the repository and open `guardianesDelHumedal/` in Unity Hub (Unity 2022.3 LTS or Unity 6).
 
 ```bash
 git clone https://github.com/samsdial/lasting-impression.git
-cd lasting-impression
 ```
 
-## Workflow for every contribution
+## Workflow
 
-### 1. Sync `main`
+1. **Sync `main`** before you start: `git checkout main && git pull origin main`.
+2. **Create a branch** named `type/short-description`, in English and lowercase:
+   `feat/end-game-screen`, `fix/platform-collision`, `art/player-spritesheet`, `audio/victory-sfx`, `docs/stage5-report`.
+3. **Commit** small, descriptive changes from your own GitHub account.
+4. **Push** your branch and open a **Pull Request** to `main`, filling in the template.
+5. Another member reviews it with [`docs/REVIEW_CHECKLIST.md`](docs/REVIEW_CHECKLIST.md) and merges it. Do not merge your own PR without a review.
 
-Always start from an up-to-date `main`:
+## Commit messages
+
+Always in **English**, in the imperative, and saying **what** changed and **why** when it is not obvious. Use a prefix:
+
+| Prefix | Use |
+|---|---|
+| `feat:` | New gameplay, art or audio |
+| `fix:` | Bug fix |
+| `docs:` | Documentation |
+| `refactor:` | Code change without new behavior |
+| `chore:` | Maintenance (`.meta` files, settings, cleanup) |
+| `test:` | Automated tests |
+
+Good: `feat: add victory screen with subtitle and sound`
+Bad: `Add files via upload`, `Update LevelData.cs`, `cambios`
+
+When uploading from the GitHub website, replace the default message ("Add files via upload") with a descriptive one.
+
+## Code rules
+
+- Identifiers and comments in English; comments explain functions, conditions and loops.
+- The scene is built from code: never require manual scene or Inspector setup.
+- All colors in `GameConfig`; new map symbols are handled in `LevelBuilder`.
+- After Unity imports new files, commit the generated `.meta` files.
+
+## Generative AI
+
+Every use of AI (code, art, audio or text) is declared in your PR **and** in [`docs/AI-USAGE.md`](docs/AI-USAGE.md): tool and version, prompt in English, result and manual changes.
+
+## What does not go in the repository
+
+Personal files (photos, favorite dishes), duplicated assets, editor caches (`Library/`, `Temp/`, `.vs/`) and tool caches. Keep the root clean: game files go in `guardianesDelHumedal/`, documents in `docs/`.
+
+## Releases
+
+At the end of each stage the repository owner creates an annotated tag on `main`, for example:
 
 ```bash
-git checkout main
-git pull origin main
+git tag -a v2.0 -m "Stage 5: final playable version"
+git push origin v2.0
 ```
-
-### 2. Create your branch
-
-Use your first name in lowercase, no accents or spaces:
-
-```bash
-git checkout -b [firstname]
-```
-
-### 3. Create your folder and content
-
-Inside the repo root, create a folder named after your first name and add:
-
-- `plato-favorito.jpg` — an image of your favorite dish
-- Any other personal asset you want to include
-
-Then add your profile picture to `assets/profiles/[firstname].jpg` and update your section in the root `README.md` (replace the corresponding `[BRACKETS]` placeholders with your real information).
-
-### 4. Commit in English
-
-Small, descriptive commits. **Always in English** — the rubric requires it.
-
-Convention:
-
-- `feat:` — new content (folder, section, asset)
-- `docs:` — documentation changes
-- `fix:` — corrections
-
-Examples:
-
-```bash
-git add [firstname]/
-git commit -m "feat: add [firstname] folder with favorite dish image"
-
-git add README.md assets/profiles/[firstname].jpg
-git commit -m "docs: add [firstname] profile section and picture"
-```
-
-### 5. Push your branch
-
-```bash
-git push origin [firstname]
-```
-
-### 6. Open a Pull Request
-
-1. Go to https://github.com/samsdial/lasting-impression
-2. Click "Compare & pull request" on the yellow banner.
-3. Title (in English), e.g. `Add [First Name] profile and folder`
-4. Description (in English): summarize what you added.
-5. Assign @samsdial as reviewer.
-6. Create the PR.
-
-### 7. Wait for merge
-
-The repo owner reviews and merges into `main`. **Do not merge your own PR** — this keeps the version flow ordered and auditable, which the rubric rewards.
-
-## Ground rules
-
-- Never commit directly to `main`.
-- Before each work session, pull `main` and rebase or merge into your branch to stay current.
-- Every commit and PR must be in English.
-- Each teammate must push their own commits from their own GitHub account — the rubric verifies individual participation.
-
-## Tag `v1.0`
-
-Once all three PRs are merged into `main`, the repo owner creates the release tag:
-
-```bash
-git checkout main
-git pull origin main
-git tag -a v1.0 -m "Stage 1 delivery: team formation and VCS setup"
-git push origin v1.0
-```
-
-The tag URL is what gets submitted in the course's evaluation form.
