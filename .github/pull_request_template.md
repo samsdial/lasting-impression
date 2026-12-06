@@ -1,28 +1,32 @@
-## Qué aporta este PR
-<!-- Ej: Sprites del guardián (idle, walk, jump, hurt) -->
+## What this PR adds
+<!-- Example: Guardian sprites (idle, walk, jump, hurt). Write in English. -->
 
-## Tipo
-- [ ] Arte (`Assets/Resources/Sprites`)
+## Type
+- [ ] Art (`Assets/Resources/Sprites`)
 - [ ] Audio (`Assets/Resources/Audio`)
-- [ ] Código
-- [ ] Documentación
+- [ ] Code
+- [ ] Documentation
 
 ## Checklist
-- [ ] Trabajé en mi propia rama, no en `main`
-- [ ] Los nombres de archivo son exactamente los de `docs/GUIA-APORTES-ETAPA3.md`
-- [ ] No modifiqué escenas (`.unity`), `ProjectSettings/` ni scripts de otros
-- [ ] Si usé IA, llené la declaración de abajo
-- [ ] Si es código: nombres y comentarios en inglés
+- [ ] I worked on my own branch, not on `main`
+- [ ] File names match `docs/ASSET-GUIDE.md` exactly
+- [ ] I did not change scenes (`.unity`), `ProjectSettings/` or other people's scripts
+- [ ] Commit messages and this description are in English
+- [ ] If I used AI, I filled in the declaration below and added it to `docs/AI-USAGE.md`
+- [ ] If this is code: names and comments in English
 
-## Declaración de uso de IA (si aplica)
-| Archivo | Herramienta y versión | Prompt (en inglés) | Qué modifiqué a mano |
-|---|---|---|---|
-| | | |  |
+## How to test
+<!-- Steps to verify the change in Unity. -->
 
-## Subtítulos (solo si es audio)
-| Archivo | Texto del subtítulo |
+## Generative AI declaration (if any)
+| File | Tool and version | Prompt (in English) | Result | Manual changes |
+|---|---|---|---|---|
+| | | | | |
+
+## Subtitles (audio only)
+| File | Subtitle text |
 |---|---|
 | | |
 
-## Fuente y licencia (si el recurso no es original)
-<!-- Ej: sfx_water.wav – freesound.org/people/xxx – CC0 -->
+## Source and license (if the asset is not original)
+<!-- Example: sfx_water.wav – freesound.org/people/xxx – CC0 -->

@@ -1,129 +1,85 @@
-# Lasting Impression
+# Guardians of the Wetland
 
-Team **Lasting Impression** — Stage 1: environment recognition and team formation with Version Control System.
+2D platformer about the wetlands of the Sabana de Bogotá, made in Unity by team **Lasting Impression** for the course *Programming for Video Games* (213027A), Universidad Nacional Abierta y a Distancia (UNAD).
 
-Programming for Video Games (213027) · Universidad Nacional Abierta y a Distancia (UNAD)
+The player is a guardian who crosses a polluted wetland, collects trash and native seeds, avoids polluted water and thorny gorse, and restores the wetland at the finish, where the level turns from gray to green and a native species (the Bogotá rail) returns.
 
----
+## How to play
 
-## About the project
+| Action | Keyboard | Gamepad |
+|---|---|---|
+| Move | A / D or arrow keys | Left stick |
+| Jump | Space, W or up arrow | A button |
+| Music volume | 1 / 2 | — |
+| Effects volume | 3 / 4 | — |
 
-This repository is the starting point of a collaborative video game development project. During Stage 1 the team sets up the working environment, defines roles from the game industry, agrees on a communication channel, and configures a shared repository with Git and GitHub.
+Goal: collect all 8 pieces of trash and reach the finish to restore the wetland. You have water drops as health; polluted water and gorse cost one drop each.
 
-In parallel, each member performs an analytical review of three international _games for change_ references, connecting design and programming decisions with social, educational and cultural impact.
+## Mechanics
 
----
+- **Collectibles:** trash (required to restore) and native seeds.
+- **Hazards:** polluted water (back to the start) and gorse (push back).
+- **Machine mechanic (Stage 4):** a moving wooden platform that crosses the last polluted water gap on its own.
+- **Restoration:** the level, background and music change from polluted to restored.
 
-## Team members
+## Accessibility (WCAG 2.2 / UDL)
 
-### Samuel [Last Name]
+- Every important event has visual and audio feedback, and every important sound has a subtitle.
+- HUD text sits on a dark panel with contrast above 4.5:1.
+- Collectibles and hazards differ by shape, not only by color.
+- Keyboard (WASD and arrows) and gamepad are supported, and music and effects volumes are independent.
 
-![Profile picture](./assets/profiles/samuel.jpg)
+## Run the project
 
-- **Role:** Programmer / Video Game Developer
-- **Location:** [City, Country]
-- **Profile:** Programming student focused on video game development, gameplay systems and version control workflows. Interested in how technical decisions in Unity and C# shape the player experience and the social impact of interactive projects.
-
-Favorite dish → [`/samuel/`](./samuel/)
-
----
-
-### Sergio Martinez E
-
-![Profile picture](./assets/profiles/sergio.png)
-
-- **Role:** Engine Systems and Online Backend
-- **Location:** Mosquera, Colombia
-- **Profile:** Full-stack developer and professional UX designer focused on engine systems and online backend architecture for video games. He connects server-side reliability, networking and user-centered interfaces so multiplayer and social-impact projects stay playable, accessible and coherent for the player.
-
-Favorite dish → [`/sergiomartinez/`](./sergiomartinez/)
-
----
-
-### Mariana Ramírez
-
-![Profile picture](./mariana/foto_personal.jpeg)
-
-- **Role:** Technical Designer
-- **Location:** Bogotá, Colombia
-- **Profile:** Multimedia engineering student. She likes this program because it combines art and current technology.
-
-Favorite dish → [`/mariana/`](./mariana/)
-
----
+1. Install Unity 2022.3 LTS or Unity 6.
+2. Clone the repository and open the `guardianesDelHumedal/` folder in Unity Hub.
+3. Open any scene and press Play. The whole level is built from code by `GameBootstrap`, so no scene setup is needed.
 
 ## Repository structure
 
 ```
 lasting-impression/
-├── README.md              ← this file
-├── CONTRIBUTING.md        ← Git workflow for the team
-├── SPEC.md                ← activity checklist against the rubric
-├── LICENSE
-├── .gitignore
-├── assets/profiles/       ← profile pictures referenced above
-├── samuel/                ← Samuel's folder (favorite dish, personal assets)
-├── sergiomartinez/        ← Sergio Martinez E (engine / online backend)
-├── mariana/               ← Mariana Ramírez (technical designer)
-└── docs/
-    ├── ficha-analitica.md ← games for change analysis
-    ├── semilleros.md      ← research groups exploration
-    └── evidencias/        ← screenshots (communication channel, etc.)
+├── guardianesDelHumedal/          Unity project
+│   └── Assets/
+│       ├── Resources/Sprites/     art loaded by name (see docs/ASSET-GUIDE.md)
+│       ├── Resources/Audio/       music and sound effects
+│       └── Scripts/               Core, Level, Player, Gameplay, UI, Audio, Editor
+├── docs/
+│   ├── ASSET-GUIDE.md             file names and formats for art and audio
+│   ├── AI-USAGE.md                generative AI declaration (tools, prompts, changes)
+│   ├── REVIEW_CHECKLIST.md        checklist to review pull requests
+│   ├── contributions/             individual contribution reports per stage
+│   ├── evidence/                  screenshots used as evidence
+│   ├── stage-1/                   Stage 1 deliverables (archived)
+│   └── stage-2/                   Stage 2 art concepts (archived)
+├── CONTRIBUTING.md                branch, commit and pull request rules
+└── LICENSE
 ```
 
----
+## Team
 
-## Documentation
+| Member | GitHub | Role |
+|---|---|---|
+| Sergio Martínez E | samsdial | Lead programmer, engine systems and repository |
+| Mariana Ramírez | marianaramirez2413-dotcom | Technical designer (level design) |
+| Esteban Camargo | estebancsar | Gameplay programming and character art |
+| Yisel Sofía Moreno Muñoz | — | Graphics and rendering |
+| David Arana | DARANA9 | Sound design |
 
-- Contribution workflow → [`CONTRIBUTING.md`](./CONTRIBUTING.md)
-- Activity checklist → [`SPEC.md`](./SPEC.md)
-- Games for change analysis → [`docs/ficha-analitica.md`](./docs/ficha-analitica.md)
-- Research groups exploration → [`docs/semilleros.md`](./docs/semilleros.md)
+## Stages
 
----
-
-## Communication channel
-
-[Add here the platform once agreed — Microsoft Teams, Discord, WhatsApp, etc. Reference the interaction screenshot stored in `docs/evidencias/`.]
-
----
-
-## Course information
-
-| Field | Value |
+| Stage | Content |
 |---|---|
-| Course | Programming for Video Games |
-| Code | 213027 |
-| Institution | UNAD — Vicerrectoría Académica y de Investigación |
-| School | Escuela de Ciencias Básicas, Tecnología e Ingeniería (ECBTI) |
-| Program | Ingeniería Multimedia |
-| Stage | 1 — Environment recognition and team formation with VCS |
-| Version | v1.0 |
+| 1 | Team formation and version control setup (`docs/stage-1/`) |
+| 2 | Game design and art concepts (`docs/stage-2/`) |
+| 3 | Art and audio implementation, accessibility |
+| 4 | Machine mechanic: moving platform |
+| 5 | End-of-game logic, publication and player testing |
 
+## Generative AI
 
-### Yisel Sofia Moreno Muñoz
+AI tools were used for parts of the code, art and audio. Every use is declared in [`docs/AI-USAGE.md`](docs/AI-USAGE.md).
 
-![Profile picture](./assets/profiles/YISEL%20SOFIA%20MORENO%20MUÑOZ-%20T-SHIRT.png)
+## License
 
-- **Role:** Graphics / Rendering
-- **Location:** Bogotá, Colombia
-- **Profile:** Multimedia Engineering student focused on 3D modeling, asset creation, rendering, and visual optimization for interactive experiences. Interested in how visual fidelity, lighting, and performance influence player immersion in video games with social impact.
-
-**Favorite dish:**
-
-![Pasta](./yisel/pasta.png)
-
-
-### Esteban Camargo
-
-![Esteban Camargo](assets/profiles/esteban.jpg)
-
-- **Role:** Gameplay
-- **Location:** Tocancipá, Colombia
-- **Profile:** Multimedia Engineering student interested in programming and game design, with an interest in developing gameplay mechanics and interactive experiences.
-
-**Favorite dish:**
-
-![Esteban Camargo](assets/profiles/esteban.jpg)
-
-
+[MIT](LICENSE)
