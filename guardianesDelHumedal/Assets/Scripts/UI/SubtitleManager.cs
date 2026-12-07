@@ -28,6 +28,8 @@ namespace GuardiansOfTheWetland.UI
             { SoundNames.Restore, "[El humedal se restaura]" },
             { SoundNames.Species, "[Canto de la tingua bogotana]" },
             { SoundNames.Platform, "[Plataforma en movimiento]" }
+            { SoundNames.Victory, "[Victoria]" }
+            { SoundNames.Defeat, "[Derrota]" }
         };
 
         private GameObject captionPanel;
