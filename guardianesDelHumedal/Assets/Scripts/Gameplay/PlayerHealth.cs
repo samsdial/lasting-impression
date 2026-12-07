@@ -2,7 +2,6 @@ using System;
 using GuardiansOfTheWetland.Audio;
 using GuardiansOfTheWetland.Core;
 using GuardiansOfTheWetland.Player;
-using GuardiansOfTheWetland.UI;
 using UnityEngine;
 
 namespace GuardiansOfTheWetland.Gameplay
@@ -10,7 +9,8 @@ namespace GuardiansOfTheWetland.Gameplay
     /// <summary>
     /// Water drops (lives) of the player. Each hit removes one drop and gives
     /// redundant feedback: hurt sprite, blinking, sound and subtitle.
-    /// With no drops left, the player restarts at the spawn point with full drops.
+    /// With no drops left the game is lost (Stage 5): the GameSession changes to
+    /// the Lost state and the end screen offers to restart the level.
     /// </summary>
     [RequireComponent(typeof(PlayerController))]
     public class PlayerHealth : MonoBehaviour
@@ -71,7 +71,8 @@ namespace GuardiansOfTheWetland.Gameplay
         /// <param name="hazard">The hazard that caused the damage.</param>
         public void TakeDamage(Hazard hazard)
         {
-            if (IsInvulnerable)
+            // No damage while invulnerable or once the game has already ended.
+            if (IsInvulnerable || !IsGameRunning())
             {
                 return;
             }
@@ -104,27 +105,36 @@ namespace GuardiansOfTheWetland.Gameplay
                 controller.ApplyKnockback(new Vector2(direction * KnockbackHorizontal, KnockbackVertical));
             }
 
+            // Update the HUD before the defeat, so the last empty drop is visible.
+            HealthChanged?.Invoke();
+
             if (CurrentHealth == 0)
             {
-                RestartWithFullHealth();
+                Defeat();
             }
-
-            HealthChanged?.Invoke();
         }
 
         /// <summary>
-        /// Retry without reloading the scene: back to the start with all drops.
-        /// Collected items are kept so the player does not lose progress.
+        /// Defeat condition: the player has no water drops left.
+        /// The player stops and the GameSession notifies the end screen.
         /// </summary>
-        private void RestartWithFullHealth()
+        private void Defeat()
         {
-            controller.Respawn();
-            CurrentHealth = MaxHealth;
+            // The player can no longer move once the game is lost.
+            controller.enabled = false;
 
-            if (SubtitleManager.Instance != null)
+            if (GameSession.Instance != null)
             {
-                SubtitleManager.Instance.Show("[Sin gotas: vuelves al inicio con las gotas recargadas]");
+                GameSession.Instance.LoseGame();
             }
+        }
+
+        /// <summary>
+        /// True while the game is being played (or when there is no session, e.g. in tests).
+        /// </summary>
+        private static bool IsGameRunning()
+        {
+            return GameSession.Instance == null || GameSession.Instance.IsPlaying;
         }
 
         private static void PlaySound(string soundName)
