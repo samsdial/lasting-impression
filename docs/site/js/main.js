@@ -15,7 +15,7 @@
 const VIDEO_URL = null;
 
 /* Relative path of the WebGL build inside docs/. null = pending. */
-const GAME_PATH = null; // e.g. "play/index.html"
+const GAME_PATH = "play/index.html"; // e.g. "play/index.html"
 
 const REPO_URL = "https://github.com/samsdial/lasting-impression";
 
@@ -63,7 +63,7 @@ const LINKS = [
   { title: "Final video", detail: "Max. 10 minutes · YouTube institutional or Microsoft Stream", url: VIDEO_URL, icon: "player_walk_1" },
   { title: "Repository", detail: "samsdial/lasting-impression on GitHub", url: REPO_URL, icon: "ground_top_restored" },
   { title: "Final tag v2.0", detail: "Release with the final version of the game", url: null, icon: "finish" },
-  { title: "Playable game (itch.io)", detail: "WebGL build published on itch.io", url: null, icon: "player_jump" },
+  { title: "Playable game (itch.io)", detail: "WebGL build published on itch.io", url: "https://impressiongame.itch.io/guardians-of-the-wetland", icon: "player_jump" },
   { title: "Executable (.zip)", detail: "Build uploaded to the evaluation environment", url: null, icon: "trash" },
   { title: "E-portfolio", detail: "This site, published with GitHub Pages", url: "https://samsdial.github.io/lasting-impression/", icon: "seed" }
 ];
