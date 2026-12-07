@@ -248,3 +248,5 @@ namespace GuardiansOfTheWetland.UI
     }
 }
 ```
+
+feat: add accessible victory and defeat end screen
