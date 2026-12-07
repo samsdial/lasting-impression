@@ -15,6 +15,8 @@ namespace GuardiansOfTheWetland.Audio
         public const string Water = "sfx_water";
         public const string Restore = "sfx_restore";
         public const string Species = "sfx_species";
+        public const string Victory = "sfx_victory";
+        public const string Defeat = "sfx_defeat";
 
         // Short wooden creak heard when the player steps onto the moving platform.
         public const string Platform = "sfx_platform";
