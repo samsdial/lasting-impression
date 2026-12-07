@@ -103,6 +103,10 @@ namespace GuardiansOfTheWetland.Core
             HudController hud = canvas.gameObject.AddComponent<HudController>();
             hud.Initialize(canvas, player.GetComponent<PlayerHealth>(), subtitles);
 
+            // Stage 5: victory / defeat screen, drawn on top of the HUD (added last to the canvas).
+            EndScreenController endScreen = canvas.gameObject.AddComponent<EndScreenController>();
+            endScreen.Initialize(canvas);
+
             RestorationController restoration = systems.AddComponent<RestorationController>();
             restoration.Initialize(level, background, mainCamera);
 
