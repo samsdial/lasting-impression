@@ -27,9 +27,9 @@ namespace GuardiansOfTheWetland.UI
             { SoundNames.Water, "[Agua contaminada: pierdes una gota]" },
             { SoundNames.Restore, "[El humedal se restaura]" },
             { SoundNames.Species, "[Canto de la tingua bogotana]" },
-            { SoundNames.Platform, "[Plataforma en movimiento]" }
-            { SoundNames.Victory, "[Victoria]" }
-            { SoundNames.Defeat, "[Derrota]" }
+            { SoundNames.Platform, "[Plataforma en movimiento]" },
+            { SoundNames.Victory, "[Música de victoria: nivel completado]" },
+            { SoundNames.Defeat, "[Música de derrota: te quedaste sin gotas]" }
         };
 
         private GameObject captionPanel;
@@ -83,13 +83,14 @@ namespace GuardiansOfTheWetland.UI
 
             captionText.text = caption;
             captionPanel.SetActive(true);
-            hideAtTime = Time.time + DisplaySeconds;
+            // Unscaled time keeps captions working while the end screen freezes the game.
+            hideAtTime = Time.unscaledTime + DisplaySeconds;
         }
 
         private void Update()
         {
             // Hide the caption once its time is over.
-            if (captionPanel != null && captionPanel.activeSelf && Time.time >= hideAtTime)
+            if (captionPanel != null && captionPanel.activeSelf && Time.unscaledTime >= hideAtTime)
             {
                 captionPanel.SetActive(false);
             }

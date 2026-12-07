@@ -11,6 +11,7 @@ namespace GuardiansOfTheWetland.Gameplay
     /// Turns the polluted (gray) wetland into a restored (green) one when the player
     /// reaches the finish with all the trash. This is the core of the game's message:
     /// the player's actions visibly and audibly heal the ecosystem.
+    /// When the sequence ends it completes the level (victory condition, Stage 5).
     /// </summary>
     public class RestorationController : MonoBehaviour
     {
@@ -95,6 +96,15 @@ namespace GuardiansOfTheWetland.Gameplay
             if (HudController.Instance != null)
             {
                 HudController.Instance.ShowBanner("¡Humedal restaurado! Gracias, guardián", BannerSeconds);
+            }
+
+            // Stage 5 - victory condition: let the player enjoy the restored wetland,
+            // then end the level so the end screen appears.
+            yield return new WaitForSeconds(GameConfig.VictoryScreenDelaySeconds);
+
+            if (GameSession.Instance != null)
+            {
+                GameSession.Instance.CompleteLevel();
             }
         }
 
