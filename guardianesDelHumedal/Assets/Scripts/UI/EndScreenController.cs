@@ -1,51 +1,3 @@
-# Etapa 5 · PR 5 · Sofi
-
-**Rama:** `stage5-sofi-end-screen`  
-**Depende de:** PRs 1, 2 y 3 fusionados (usa GameBootstrap.RestartGame, SoundNames.Victory/Defeat y PlayerInput.RestartPressed).
-
-## Archivos
-
-- `guardianesDelHumedal/Assets/Scripts/UI/EndScreenController.cs` (nuevo)
-
-## Pasos para subirlo
-
-```bash
-git checkout main
-git pull origin main
-git checkout -b stage5-sofi-end-screen
-```
-
-1. Copia cada script de abajo en su ruta (reemplaza todo el contenido del archivo).
-2. Abre Unity, espera a que compile y revisa que la consola no tenga errores rojos.
-
-```bash
-git add guardianesDelHumedal/Assets
-git commit -m "feat: add accessible victory and defeat end screen"
-git push -u origin stage5-sofi-end-screen
-```
-
-Luego en GitHub: **Compare & pull request** hacia `main`, con este título y descripción.
-
-**Título del PR:** `Add the accessible victory and defeat end screen`
-
-**Descripción del PR:**
-
-```markdown
-## Summary
-New `EndScreenController`: shows the result with text and color (not color alone), a message, the statistics (trash, seeds, time) and how to play again with keyboard or gamepad. It plays the victory or defeat sound with its subtitle and freezes the game behind the screen. All texts sit on the dark HUD panel (contrast at least 7:1).
-
-## Stage 5 task
-End-game logic: victory, defeat, restart and level completed, with visual and audio feedback.
-
-## How to test
-Press Play: no errors in the console. The screen is shown after the integration PR.
-```
-
-## Código
-
-### `guardianesDelHumedal/Assets/Scripts/UI/EndScreenController.cs`
-
-```csharp
 using System.Collections;
 using GuardiansOfTheWetland.Audio;
 using GuardiansOfTheWetland.Core;
@@ -247,6 +199,3 @@ namespace GuardiansOfTheWetland.UI
         }
     }
 }
-```
-
-feat: add accessible victory and defeat end screen
